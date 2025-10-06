@@ -1,0 +1,31 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #0d1b2a, #1b263b, #415a77);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    text-align: center;
+    height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  header h1 {
+    font-size: 25px;
+    margin-bottom: 0;
+  }
+  
+  header p {
+    font-size: 20px;
+    color: #c0d6df;
+    margin-top: 0;
+    margin-bottom: 0.5;
+  }
+  
+  #canvas {
+    border: 5px solid white;
+    background-color: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 15px goldenrod;
+    border-radius: 20px;
+  }
