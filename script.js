@@ -27,11 +27,11 @@ function createOrb() {
   };
 }
 
-
 for (let i = 0; i < 7; i++) {
   orbs.push(createOrb());
 }
 
+// 🎮 Keyboard controls
 document.addEventListener("keydown", (e) => {
   if (e.key === "p" || e.key === "P") {
     paused = !paused;
@@ -51,6 +51,60 @@ document.addEventListener("keyup", (e) => {
     if (["ArrowLeft", "ArrowRight"].includes(e.key)) star.dx = 0;
   }
 });
+
+// 🖐️ Touch controls (for iPad and phones)
+let touchStartX = 0;
+let touchStartY = 0;
+
+canvas.addEventListener("touchstart", (e) => {
+  const touch = e.touches[0];
+  touchStartX = touch.clientX;
+  touchStartY = touch.clientY;
+  e.preventDefault();
+});
+
+canvas.addEventListener("touchend", (e) => {
+  const touch = e.changedTouches[0];
+  const deltaX = touch.clientX - touchStartX;
+  const deltaY = touch.clientY - touchStartY;
+
+  const absX = Math.abs(deltaX);
+  const absY = Math.abs(deltaY);
+  const threshold = 30; // Minimum swipe distance
+
+  if (paused || gameOver) return;
+
+  if (Math.max(absX, absY) > threshold) {
+    // Horizontal swipe
+    if (absX > absY) {
+      if (deltaX > 0) {
+        // Swipe right
+        star.dx = star.speed;
+        star.dy = 0;
+      } else {
+        // Swipe left
+        star.dx = -star.speed;
+        star.dy = 0;
+      }
+    } else {
+      // Vertical swipe
+      if (deltaY > 0) {
+        // Swipe down
+        star.dy = star.speed;
+        star.dx = 0;
+      } else {
+        // Swipe up
+        star.dy = -star.speed;
+        star.dx = 0;
+      }
+    }
+  }
+
+  e.preventDefault();
+});
+
+// 🚫 Prevent accidental scrolling while playing
+document.body.style.touchAction = "none";
 
 function drawStar() {
   ctx.save();
